@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizApps Solution OnCall Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="https://cdn.brandfetch.io/appsflyer.com/icon/symbol?c=1id_MJaj4mn" type="image/png">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-card">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKGy7LCtmNfQ1zHA0k-dqYo_iziBggFehaeg&s" alt="AppsFlyer" class="login-logo">
+      <h1>BizApps Solution OnCall Dashboard</h1>
+      <p>Sign in with your Atlassian account to view and analyze incidents.</p>
+      <a href="/auth/login" class="btn btn-primary btn-lg">Login with Jira</a>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dashboard" class="dashboard hidden">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKGy7LCtmNfQ1zHA0k-dqYo_iziBggFehaeg&s" alt="AppsFlyer" class="header-logo">
+        <h1>BizApps Solution OnCall Dashboard</h1>
+        <span class="header-project">BASD</span>
+      </div>
+      <div class="header-right">
+        <button class="btn btn-sm" id="refresh-btn" title="Refresh data">&#8635; Refresh</button>
+        <div class="user-info" id="user-info">
+          <img id="user-avatar" class="avatar" src="" alt="">
+          <span id="user-name"></span>
+        </div>
+        <a href="/auth/logout" class="btn btn-sm btn-secondary">Logout</a>
+      </div>
+    </header>
+
+    <!-- On-Call Card -->
+    <div class="oncall-card" id="oncall-banner">
+      <div class="oncall-icon">&#128222;</div>
+      <div class="oncall-info">
+        <div class="oncall-label">Who is On Call Now</div>
+        <div class="oncall-name" id="oncall-name">Loading...</div>
+        <div class="oncall-schedule" id="oncall-schedule"></div>
+      </div>
+    </div>
+
+    <!-- Incident Groups Table -->
+    <div class="incidents-section">
+      <h2>Incidents Grouped by Error Title <span class="group-count" id="group-count"></span></h2>
+      <div id="incidents-list" class="incidents-list">
+        <div class="loading">Loading incidents...</div>
+      </div>
+    </div>
+
+    <!-- Incident Detail Modal -->
+    <div id="detail-modal" class="modal hidden">
+      <div class="modal-backdrop"></div>
+      <div class="modal-content">
+        <button class="modal-close" id="modal-close">&times;</button>
+        <div id="modal-body">Loading...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

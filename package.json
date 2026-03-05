@@ -1,0 +1,16 @@
+{
+  "name": "oncall-dashboard",
+  "version": "1.0.0",
+  "description": "On-call incident dashboard for Jira Service Desk",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.0",
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "openai": "^6.25.0"
+  }
+}
